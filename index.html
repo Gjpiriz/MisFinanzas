@@ -1,0 +1,674 @@
+•	I<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mis Finanzas</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">💰</div>
+                <div>
+                    <h1>Mis Finanzas</h1>
+                    <span>Control personal</span>
+                </div>
+            </div>
+
+            <nav class="menu">
+
+                <button class="menu-item active" data-section="inicio">
+                    <span>🏠</span>
+                    <span>Inicio</span>
+                </button>
+
+                <button class="menu-item" data-section="ingresos">
+                    <span>💵</span>
+                    <span>Ingresos</span>
+                </button>
+
+                <button class="menu-item" data-section="gastos">
+                    <span>💸</span>
+                    <span>Gastos</span>
+                </button>
+
+                <button class="menu-item" data-section="servicios">
+                    <span>🧾</span>
+                    <span>Servicios</span>
+                </button>
+
+                <button class="menu-item" data-section="analisis">
+                    <span>📊</span>
+                    <span>Análisis</span>
+                </button>
+
+                <button class="menu-item" data-section="historial">
+                    <span>🔎</span>
+                    <span>Historial</span>
+                </button>
+
+            </nav>
+
+            <div class="menu-bottom">
+
+                <button class="menu-item" data-section="configuracion">
+                    <span>⚙️</span>
+                    <span>Configuración</span>
+                </button>
+
+                <button class="menu-item" data-section="respaldo">
+                    <span>💾</span>
+                    <span>Respaldo</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main">
+
+            <!-- ENCABEZADO -->
+            <header class="topbar">
+
+                <button class="mobile-menu" id="mobileMenu">
+                    ☰
+                </button>
+
+                <div>
+                    <h2 id="pageTitle">Inicio</h2>
+                    <p id="currentDate"></p>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="notification" title="Notificaciones">
+                        🔔
+                    </button>
+
+                    <div class="user">
+                        <div class="user-avatar">G</div>
+                        <span>Gustavo</span>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- SECCIÓN INICIO -->
+            <section id="inicio" class="section active-section">
+
+                <div class="welcome">
+                    <div>
+                        <h2>Hola, Gustavo 👋</h2>
+                        <p>Este es el resumen de tus finanzas.</p>
+                    </div>
+
+                    <button class="primary-button" id="addMovement">
+                        ＋ Agregar movimiento
+                    </button>
+                </div>
+
+
+                <!-- TARJETAS -->
+                <div class="cards">
+
+                    <div class="card income-card">
+                        <div class="card-header">
+                            <span>Ingresos</span>
+                            <span class="card-icon">💵</span>
+                        </div>
+
+                        <h3 id="totalIncome">$0</h3>
+                        <p>Este mes</p>
+                    </div>
+
+
+                    <div class="card expense-card">
+                        <div class="card-header">
+                            <span>Gastos</span>
+                            <span class="card-icon">💸</span>
+                        </div>
+
+                        <h3 id="totalExpenses">$0</h3>
+                        <p>Este mes</p>
+                    </div>
+
+
+                    <div class="card balance-card">
+                        <div class="card-header">
+                            <span>Disponible</span>
+                            <span class="card-icon">💰</span>
+                        </div>
+
+                        <h3 id="balance">$0</h3>
+                        <p>Dinero disponible</p>
+                    </div>
+
+                </div>
+
+                <!-- GASTOS POR CATEGORÍA -->
+<div class="panel">
+
+    <div class="panel-title">
+        <div>
+            <h3>📊 Gastos por categoría</h3>
+            <p>Cómo se distribuyen tus gastos este mes.</p>
+        </div>
+    </div>
+
+    <div id="categorySummary">
+
+        <div class="empty-state">
+            <div>📊</div>
+            <h3>No hay gastos registrados</h3>
+            <p>Cuando registres gastos aparecerán aquí.</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+                <!-- PORCENTAJE -->
+                <div class="panel">
+
+                    <div class="panel-title">
+                        <div>
+                            <h3>Dinero disponible</h3>
+                            <p>Porcentaje de tus ingresos que todavía tenés disponible.</p>
+                        </div>
+
+                        <strong id="percentage">0%</strong>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+
+                    <div id="financialStatus" class="status">
+                        Sin movimientos registrados
+                    </div>
+
+                </div>
+
+
+                <!-- ALERTA -->
+                <div class="alert-panel" id="alertPanel">
+
+                    <div class="alert-icon">🔔</div>
+
+                    <div>
+                        <h3>Control financiero</h3>
+                        <p id="alertMessage">
+                            Cuando tus fondos disponibles lleguen al 10% de tus ingresos,
+                            vas a recibir una alerta.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- ACCIONES RÁPIDAS -->
+                <div class="quick-section">
+
+                    <h3>Acciones rápidas</h3>
+
+                    <div class="quick-actions">
+
+                        <button class="quick-button" data-section="ingresos">
+                            <span>💵</span>
+                            <strong>Nuevo ingreso</strong>
+                            <small>Registrar dinero recibido</small>
+                        </button>
+
+                        <button class="quick-button" data-section="gastos">
+                            <span>💸</span>
+                            <strong>Nuevo gasto</strong>
+                            <small>Registrar un gasto</small>
+                        </button>
+
+                        <button class="quick-button" data-section="servicios">
+                            <span>🧾</span>
+                            <strong>Servicios</strong>
+                            <small>Ver pagos pendientes</small>
+                        </button>
+
+                        <button class="quick-button" data-section="historial">
+                            <span>🔎</span>
+                            <strong>Historial</strong>
+                            <small>Buscar movimientos</small>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECCIÓN INGRESOS -->
+           <section id="ingresos" class="section">
+
+    <div class="section-header">
+        <div>
+            <h2>💵 Ingresos</h2>
+            <p>Registrá tus ingresos mensuales.</p>
+        </div>
+    </div>
+
+    <div class="form-panel">
+
+        <h3>Nuevo ingreso</h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="incomeDate">Fecha</label>
+                <input type="date" id="incomeDate">
+            </div>
+
+            <div class="form-group">
+                <label for="incomeDescription">Descripción</label>
+                <input 
+                    type="text" 
+                    id="incomeDescription"
+                    placeholder="Ej.: Sueldo"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="incomeCategory">Categoría</label>
+                <select id="incomeCategory">
+                    <option value="Sueldo">Sueldo</option>
+                    <option value="Trabajo extra">Trabajo extra</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="incomeAmount">Importe</label>
+                <input 
+                    type="number" 
+                    id="incomeAmount"
+                    placeholder="500000"
+                    min="0"
+                    step="0.01"
+                >
+            </div>
+
+        </div>
+
+        <button class="primary-button" id="saveIncome">
+            💾 Guardar ingreso
+        </button>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-title">
+            <div>
+                <h3>Ingresos registrados</h3>
+                <p>Estos son los ingresos cargados este mes.</p>
+            </div>
+        </div>
+
+        <div id="incomeList" class="movement-list">
+
+            <div class="empty-state">
+                <div>💵</div>
+                <h3>Todavía no hay ingresos</h3>
+                <p>Cuando registres un ingreso aparecerá aquí.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+            <!-- SECCIÓN GASTOS -->
+            <section id="gastos" class="section">
+
+    <div class="section-header">
+        <div>
+            <h2>💸 Gastos</h2>
+            <p>Registrá y controlá tus gastos.</p>
+        </div>
+    </div>
+
+    <div class="form-panel">
+
+        <h3>Nuevo gasto</h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="expenseDate">Fecha</label>
+                <input type="date" id="expenseDate">
+            </div>
+
+            <div class="form-group">
+                <label for="expenseDescription">Descripción</label>
+                <input
+                    type="text"
+                    id="expenseDescription"
+                    placeholder="Ej.: Supermercado"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="expenseCategory">Categoría</label>
+
+                <select id="expenseCategory">
+
+                    <option value="Servicios">
+                        Servicios
+                    </option>
+
+                    <option value="Alimentación">
+                        Alimentación
+                    </option>
+
+                    <option value="Vehículo">
+                        Vehículo
+                    </option>
+
+                    <option value="Educación">
+                        Educación
+                    </option>
+
+                    <option value="Otros">
+                        Otros
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+                <label for="expenseAmount">Importe</label>
+
+                <input
+                    type="number"
+                    id="expenseAmount"
+                    placeholder="100000"
+                    min="0"
+                    step="0.01"
+                >
+
+            </div>
+
+        </div>
+
+        <button class="primary-button" id="saveExpense">
+            💾 Guardar gasto
+        </button>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-title">
+
+            <div>
+                <h3>Gastos registrados</h3>
+                <p>Estos son los gastos cargados este mes.</p>
+            </div>
+
+        </div>
+
+
+        <div id="expenseList" class="movement-list">
+
+            <div class="empty-state">
+
+                <div>💸</div>
+
+                <h3>Todavía no hay gastos</h3>
+
+                <p>
+                    Cuando registres un gasto aparecerá aquí.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+           
+<!-- SECCIÓN SERVICIOS -->
+<section id="servicios" class="section">
+
+    <div class="section-header">
+        <div>
+            <h2>🧾 Servicios</h2>
+            <p>Controlá tus servicios y vencimientos.</p>
+        </div>
+    </div>
+
+    <!-- FORMULARIO NUEVO SERVICIO -->
+    <div class="form-panel">
+
+        <h3>＋ Nuevo servicio</h3>
+        <p>Registrá tus pagos habituales y sus vencimientos.</p>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="serviceName">Nombre del servicio</label>
+                <input
+                    type="text"
+                    id="serviceName"
+                    placeholder="Ej.: Luz, Agua, Internet"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="serviceFrequency">Frecuencia</label>
+                <select id="serviceFrequency">
+                    <option value="Mensual">Mensual</option>
+                    <option value="Bimestral">Bimestral</option>
+                    <option value="Trimestral">Trimestral</option>
+                    <option value="Anual">Anual</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="serviceAmount">Importe estimado</label>
+                <input
+                    type="number"
+                    id="serviceAmount"
+                    placeholder="Ej.: 84000"
+                    min="0"
+                    step="0.01"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="serviceDueDate">Próximo vencimiento</label>
+                <input
+                    type="date"
+                    id="serviceDueDate"
+                >
+            </div>
+
+        </div>
+
+        <button class="primary-button" id="saveService">
+            💾 Guardar servicio
+        </button>
+
+    </div>
+
+    <!-- LISTA DE SERVICIOS -->
+    <div class="panel">
+
+        <div class="panel-title">
+            <div>
+                <h3>Mis servicios</h3>
+                <p>Servicios registrados y próximos vencimientos.</p>
+            </div>
+        </div>
+
+        <div id="serviceList">
+
+            <div class="empty-state">
+                <div>🧾</div>
+                <h3>No hay servicios registrados</h3>
+                <p>Cuando agregues un servicio aparecerá aquí.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+            <!-- SECCIÓN ANÁLISIS -->
+            <section id="analisis" class="section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>📊 Análisis</h2>
+                        <p>Conocé cómo estás utilizando tus ingresos.</p>
+                    </div>
+                </div>
+
+                <div class="empty-state">
+                    <div>📊</div>
+                    <h3>Análisis financiero</h3>
+                    <p>Los gráficos aparecerán cuando tengamos movimientos registrados.</p>
+                </div>
+
+            </section>
+
+
+           <!-- SECCIÓN HISTORIAL -->
+<section id="historial" class="section">
+
+    <div class="section-header">
+        <div>
+            <h2>🔎 Historial</h2>
+            <p>Todos tus ingresos y gastos registrados.</p>
+        </div>
+    </div>
+
+
+    <!-- BUSCADOR -->
+
+    <div class="search-box">
+        🔎
+        <input
+            type="text"
+            id="searchHistory"
+            placeholder="Buscar movimientos..."
+        >
+    </div>
+
+
+    <!-- FILTROS -->
+
+    <div class="history-filters">
+
+        <button
+            class="history-filter active"
+            data-filter="todos">
+            Todos
+        </button>
+
+        <button
+            class="history-filter"
+            data-filter="ingresos">
+            Ingresos
+        </button>
+
+        <button
+            class="history-filter"
+            data-filter="gastos">
+            Gastos
+        </button>
+
+    </div>
+
+
+    <!-- LISTA DE MOVIMIENTOS -->
+
+    <div id="historyList">
+
+        <div class="empty-state">
+            <div>📋</div>
+            <h3>No hay movimientos</h3>
+            <p>Los ingresos y gastos registrados aparecerán aquí.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+            <!-- CONFIGURACIÓN -->
+            <section id="configuracion" class="section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>⚙️ Configuración</h2>
+                        <p>Personalizá tu aplicación.</p>
+                    </div>
+                </div>
+
+                <div class="empty-state">
+                    <div>⚙️</div>
+                    <h3>Configuración</h3>
+                    <p>Más adelante podremos configurar tus preferencias.</p>
+                </div>
+
+            </section>
+
+
+            <!-- RESPALDO -->
+            <section id="respaldo" class="section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>💾 Respaldo</h2>
+                        <p>Protegé tus datos financieros.</p>
+                    </div>
+                </div>
+
+                <div class="empty-state">
+                    <div>☁️</div>
+                    <h3>Copias de seguridad</h3>
+                    <p>Más adelante agregaremos la copia de seguridad y sincronización con la nube.</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="apps.js"></script>
+
+</body>
+</html>dea de producción para la muestra: Folletos informativos diseñados por ellos mismos para repartir a los visitantes de la feria, o un afiche de "Consejos para un consumo consciente y sustentable".
