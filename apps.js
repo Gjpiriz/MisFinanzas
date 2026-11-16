@@ -17,12 +17,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // ==========================================
     // DATOS
     // ==========================================
-
-    let ingresos =
-        JSON.parse(localStorage.getItem("misFinanzasIngresos")) || [];
-
-    let gastos =
-        JSON.parse(localStorage.getItem("misFinanzasGastos")) || [];
+    let ingresos = Storage.obtenerIngresos();
+    let gastos = Storage.obtenerGastos();
 
 
     // ==========================================
@@ -75,7 +71,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         if (window.innerWidth <= 700) {
-            sidebar.classList.remove("open");
+            sidebar.classList.remove("movile-open");
         }
     }
 
@@ -118,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         mobileMenu.addEventListener("click", function () {
 
-            sidebar.classList.toggle("open");
+            sidebar.classList.toggle("movile-open");
 
         });
 
@@ -186,10 +182,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             ingresos.push(nuevoIngreso);
 
-            localStorage.setItem(
-                "misFinanzasIngresos",
-                JSON.stringify(ingresos)
-            );
+            Storage.guardarIngresos(ingresos);
 
 
             mostrarIngresos();
@@ -255,13 +248,13 @@ document.addEventListener("DOMContentLoaded", function () {
                     <small>
                         ${ingreso.categoria}
                         ·
-                        ${formatearFecha(ingreso.fecha)}
+                        ${Utils.formatearFecha(ingreso.fecha)}
                     </small>
 
                 </div>
 
                 <div class="movement-amount">
-                    + ${formatearDinero(ingreso.importe)}
+                    + ${Utils.formatearDinero(ingreso.importe)}
                 </div>
 
                 <button
@@ -388,10 +381,7 @@ document.addEventListener("DOMContentLoaded", function () {
             nuevoImporte;
 
 
-        localStorage.setItem(
-            "misFinanzasIngresos",
-            JSON.stringify(ingresos)
-        );
+        Storage.guardarIngresos(ingresos);
 
 
         mostrarIngresos();
@@ -426,10 +416,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
 
-        localStorage.setItem(
-            "misFinanzasIngresos",
-            JSON.stringify(ingresos)
-        );
+        Storage.guardarIngresos(ingresos);
 
 
         mostrarIngresos();
@@ -483,10 +470,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             gastos.push(nuevoGasto);
 
-            localStorage.setItem(
-                "misFinanzasGastos",
-                JSON.stringify(gastos)
-            );
+            Storage.guardarGastos(gastos);
 
 
             mostrarGastos();
@@ -553,13 +537,13 @@ document.addEventListener("DOMContentLoaded", function () {
                     <small>
                         ${gasto.categoria}
                         ·
-                        ${formatearFecha(gasto.fecha)}
+                        ${Utils.formatearFecha(gasto.fecha)}
                     </small>
 
                 </div>
 
                 <div class="movement-amount">
-                    - ${formatearDinero(gasto.importe)}
+                    - ${Utils.formatearDinero(gasto.importe)}
                 </div>
 
                 <button
@@ -686,10 +670,7 @@ document.addEventListener("DOMContentLoaded", function () {
             nuevoImporte;
 
 
-        localStorage.setItem(
-            "misFinanzasGastos",
-            JSON.stringify(gastos)
-        );
+        Storage.guardarGastos(gastos);
 
 
         mostrarGastos();
@@ -724,10 +705,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
 
-        localStorage.setItem(
-            "misFinanzasGastos",
-            JSON.stringify(gastos)
-        );
+        Storage.guardarGastos(gastos);
 
 
         mostrarGastos();
@@ -1204,35 +1182,6 @@ gastos.forEach(function (gasto) {
 
     }
 
-
-    // ==========================================
-    // FORMATO DINERO
-    // ==========================================
-
-    function formatearDinero(valor) {
-
-        return new Intl.NumberFormat("es-AR", {
-
-            style: "currency",
-            currency: "ARS",
-            maximumFractionDigits: 0
-
-        }).format(valor);
-
-    }
-
-
-    // ==========================================
-    // FORMATO FECHA
-    // ==========================================
-
-    function formatearFecha(fecha) {
-
-        const partes = fecha.split("-");
-
-        return `${partes[2]}/${partes[1]}/${partes[0]}`;
-
-    }
 
 
     // ==========================================
