@@ -5,13 +5,8 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const menuItems = document.querySelectorAll(".menu-item");
-    const quickButtons = document.querySelectorAll(".quick-button");
-    const sections = document.querySelectorAll(".section");
-    const pageTitle = document.getElementById("pageTitle");
     const currentDate = document.getElementById("currentDate");
-    const mobileMenu = document.getElementById("mobileMenu");
-    const sidebar = document.querySelector(".sidebar");
+   
 
 
     // ==========================================
@@ -35,76 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // ==========================================
-    // NAVEGACIÓN
-    // ==========================================
-
-    function mostrarSeccion(nombreSeccion) {
-
-        sections.forEach(function (section) {
-            section.classList.remove("active-section");
-        });
-
-        const seccionSeleccionada =
-            document.getElementById(nombreSeccion);
-
-        if (seccionSeleccionada) {
-            seccionSeleccionada.classList.add("active-section");
-        }
-
-        menuItems.forEach(function (item) {
-
-            item.classList.remove("active");
-
-            if (item.dataset.section === nombreSeccion) {
-                item.classList.add("active");
-            }
-
-        });
-
-        const botonActivo = document.querySelector(
-            `.menu-item[data-section="${nombreSeccion}"]`
-        );
-
-        if (botonActivo) {
-            pageTitle.textContent = botonActivo.innerText.trim();
-        }
-
-        if (window.innerWidth <= 700) {
-            sidebar.classList.remove("movile-open");
-        }
-    }
-
-
-    // ==========================================
-    // MENÚ
-    // ==========================================
-
-    menuItems.forEach(function (item) {
-
-        item.addEventListener("click", function () {
-
-            mostrarSeccion(item.dataset.section);
-
-        });
-
-    });
-
-
-    // ==========================================
-    // ACCIONES RÁPIDAS
-    // ==========================================
-
-    quickButtons.forEach(function (button) {
-
-        button.addEventListener("click", function () {
-
-            mostrarSeccion(button.dataset.section);
-
-        });
-
-    });
-
+   
 
     // ==========================================
     // MENÚ CELULAR
@@ -914,13 +840,13 @@ if (tipoFiltro === "gastos") {
                     ·
                     ${movimiento.categoria}
                     ·
-                    ${formatearFecha(movimiento.fecha)}
+                    ${Utils.formatearFecha(movimiento.fecha)}
                 </small>
 
             </div>
 
             <div class="movement-amount">
-                ${signo} ${formatearDinero(movimiento.importe)}
+                ${signo} ${Utils.formatearDinero(movimiento.importe)}
             </div>
 
         `;
@@ -1061,7 +987,7 @@ gastos.forEach(function (gasto) {
                         <div class="category-details">
                             <span>${categoria}</span>
                             <strong>
-                                ${formatearDinero(total)}
+                                ${Utils.formatearDinero(total)}
                                 · ${porcentajeCategoria.toFixed(0)}%
                             </strong>
                         </div>
@@ -1099,13 +1025,13 @@ gastos.forEach(function (gasto) {
 
 
         document.getElementById("totalIncome").textContent =
-            formatearDinero(totalIngresos);
+            Utils.formatearDinero(totalIngresos);
 
         document.getElementById("totalExpenses").textContent =
-            formatearDinero(totalGastos);
+            Utils.formatearDinero(totalGastos);
 
         document.getElementById("balance").textContent =
-            formatearDinero(disponible);
+            Utils.formatearDinero(disponible);
 
         document.getElementById("percentage").textContent =
             Math.max(0, porcentaje).toFixed(0) + "%";
@@ -1194,6 +1120,6 @@ gastos.forEach(function (gasto) {
     mostrarHistorial();
     actualizarResumen();
 
-    mostrarSeccion("inicio");
+       window.mostrarSeccion("inicio");
 
 });

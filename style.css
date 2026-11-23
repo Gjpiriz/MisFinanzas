@@ -1119,3 +1119,53 @@ body {
     border-radius: 20px;
     transition: width 0.3s ease;
 }
+.title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Separación entre la flecha y el título */
+}
+/* ==========================================
+   BOTÓN VOLVER (ESTILO MODERNO Y LATIDO)
+   ========================================== */
+
+.back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background-color: #e0e7ff; /* Azul clarito */
+    color: #2563eb; /* Azul principal */
+    border: none;
+    border-radius: 50%; /* Círculo perfecto */
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 12px;
+    transition: all 0.2s ease;
+    animation: latido 2s infinite; /* Animación de latido */
+}
+
+/* Animación del latido */
+@keyframes latido {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 6px rgba(37, 99, 235, 0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+    }
+}
+
+/* Efecto al pasar el mouse */
+.back-button:hover {
+    animation: none; /* Detiene el latido */
+    background-color: #2563eb; /* Azul fuerte */
+    color: white;
+    transform: scale(1.05);
+}

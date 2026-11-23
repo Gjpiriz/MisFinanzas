@@ -79,30 +79,38 @@
         <main class="main">
 
             <!-- ENCABEZADO -->
-            <header class="topbar">
+<header class="topbar">
 
-                <button class="mobile-menu" id="mobileMenu">
-                    ☰
-                </button>
+    <button class="mobile-menu" id="mobileMenu">
+        ☰
+    </button>
 
-                <div>
-                    <h2 id="pageTitle">Inicio</h2>
-                    <p id="currentDate"></p>
-                </div>
+    <!-- Envolvemos el botón volver y el título juntos -->
+    <div class="title-wrapper">
+        
+        <!-- NUEVO BOTÓN VOLVER -->
+        <button id="backButton" class="back-button" style="display: none;" title="Volver atrás">
+            ←
+        </button>
+        
+        <div>
+            <h2 id="pageTitle">Inicio</h2>
+            <p id="currentDate"></p>
+        </div>
+    </div>
 
-                <div class="topbar-actions">
-                    <button class="notification" title="Notificaciones">
-                        🔔
-                    </button>
+    <div class="topbar-actions">
+        <button class="notification" title="Notificaciones">
+            🔔
+        </button>
 
-                    <div class="user">
-                        <div class="user-avatar">G</div>
-                        <span>Gustavo</span>
-                    </div>
-                </div>
+        <div class="user">
+            <div class="user-avatar">G</div>
+            <span>Gustavo</span>
+        </div>
+    </div>
 
-            </header>
-
+</header>
 
             <!-- SECCIÓN INICIO -->
             <section id="inicio" class="section active-section">
@@ -670,6 +678,7 @@
     <!-- JAVASCRIPT -->
      <script src="utils.js"></script>
      <script src="storage.js"></script>
+     <script src="navigation.js"></script> 
     <script src="apps.js"></script>
 
 </body>
