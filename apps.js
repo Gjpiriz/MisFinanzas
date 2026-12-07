@@ -14,7 +14,12 @@ document.addEventListener("DOMContentLoaded", function () {
     // ==========================================
     let ingresos = Storage.obtenerIngresos();
     let gastos = Storage.obtenerGastos();
-
+     
+        // Función para actualizar la memoria cuando editamos
+    window.recargarDatos = function() {
+        ingresos = Storage.obtenerIngresos();
+        gastos = Storage.obtenerGastos();
+    };
 
     // ==========================================
     // FECHA ACTUAL
@@ -64,65 +69,45 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // ==========================================
+        // ==========================================
     // INGRESOS
     // ==========================================
 
     const saveIncome = document.getElementById("saveIncome");
 
     if (saveIncome) {
-
         saveIncome.addEventListener("click", function () {
 
-            const fecha =
-                document.getElementById("incomeDate").value;
-
-            const descripcion =
-                document.getElementById("incomeDescription").value.trim();
-
-            const categoria =
-                document.getElementById("incomeCategory").value;
-
-            const importe =
-                Number(document.getElementById("incomeAmount").value);
-
+            const fecha = document.getElementById("incomeDate").value;
+            const descripcion = document.getElementById("incomeDescription").value.trim();
+            const categoria = document.getElementById("incomeCategory").value;
+            const importe = Number(document.getElementById("incomeAmount").value);
 
             if (!fecha || !descripcion || !importe || importe <= 0) {
-
-                alert("Por favor completá la fecha, descripción e importe.");
-
+                Utils.mostrarToast("Por favor completá la fecha, descripción e importe.");
                 return;
             }
 
-
             const nuevoIngreso = {
-
                 id: Date.now(),
                 fecha: fecha,
                 descripcion: descripcion,
                 categoria: categoria,
                 importe: importe
-
             };
 
-
             ingresos.push(nuevoIngreso);
-
             Storage.guardarIngresos(ingresos);
 
-
-            mostrarIngresos();
-            actualizarResumen();
-            mostrarHistorial();
+            window.mostrarIngresos();
+            window.mostrarHistorial();
+            window.actualizarResumen();
 
             document.getElementById("incomeDescription").value = "";
             document.getElementById("incomeAmount").value = "";
 
-
-            alert("Ingreso guardado correctamente.");
-
+            Utils.mostrarToast("Ingreso guardado correctamente.");
         });
-
     }
 
 
@@ -130,18 +115,13 @@ document.addEventListener("DOMContentLoaded", function () {
     // MOSTRAR INGRESOS
     // ==========================================
 
-    function mostrarIngresos() {
+    window.mostrarIngresos = function() {
 
-        const incomeList =
-            document.getElementById("incomeList");
+        const incomeList = document.getElementById("incomeList");
 
-        if (!incomeList) {
-            return;
-        }
-
+        if (!incomeList) return;
 
         if (ingresos.length === 0) {
-
             incomeList.innerHTML = `
                 <div class="empty-state">
                     <div>💵</div>
@@ -149,210 +129,95 @@ document.addEventListener("DOMContentLoaded", function () {
                     <p>Cuando registres un ingreso aparecerá aquí.</p>
                 </div>
             `;
-
             return;
         }
 
-
         incomeList.innerHTML = "";
-
 
         ingresos.forEach(function (ingreso) {
 
-            const item =
-                document.createElement("div");
-
+            const item = document.createElement("div");
             item.className = "movement-item";
 
-
             item.innerHTML = `
-
                 <div class="movement-info">
-
                     <strong>${ingreso.descripcion}</strong>
-
                     <small>
                         ${ingreso.categoria}
                         ·
                         ${Utils.formatearFecha(ingreso.fecha)}
                     </small>
-
                 </div>
 
                 <div class="movement-amount">
                     + ${Utils.formatearDinero(ingreso.importe)}
                 </div>
 
-                <button
-                    class="edit-button"
-                    data-id="${ingreso.id}"
-                    title="Editar ingreso">
+                <button class="edit-button" data-id="${ingreso.id}" title="Editar ingreso">
                     ✏️
                 </button>
 
-                <button
-                    class="delete-button"
-                    data-id="${ingreso.id}"
-                    title="Eliminar ingreso">
+                <button class="delete-button" data-id="${ingreso.id}" title="Eliminar ingreso">
                     🗑️
                 </button>
-
             `;
 
-
             incomeList.appendChild(item);
-
         });
-
 
         // Botones editar
-
-        const editButtons =
-            incomeList.querySelectorAll(".edit-button");
-
+        const editButtons = incomeList.querySelectorAll(".edit-button");
         editButtons.forEach(function (button) {
-
             button.addEventListener("click", function () {
-
-                const id =
-                    Number(button.dataset.id);
-
-                editarIngreso(id);
-
+                const id = Number(button.dataset.id);
+                window.editarIngreso(id);
             });
-
         });
-
 
         // Botones eliminar
-
-        const deleteButtons =
-            incomeList.querySelectorAll(".delete-button");
-
+        const deleteButtons = incomeList.querySelectorAll(".delete-button");
         deleteButtons.forEach(function (button) {
-
             button.addEventListener("click", function () {
-
-                const id =
-                    Number(button.dataset.id);
-
-                eliminarIngreso(id);
-
+                const id = Number(button.dataset.id);
+                window.eliminarIngreso(id);
             });
-
         });
-
-    }
+    }; // <-- Ojo con este punto y coma
 
 
     // ==========================================
     // EDITAR INGRESO
     // ==========================================
 
-    function editarIngreso(id) {
-
-        const ingreso =
-            ingresos.find(function (item) {
-
-                return item.id === id;
-
-            });
-
-
-        if (!ingreso) {
-            return;
-        }
-
-
-        const nuevaDescripcion =
-            prompt(
-                "Descripción del ingreso:",
-                ingreso.descripcion
-            );
-
-
-        if (nuevaDescripcion === null) {
-            return;
-        }
-
-
-        const nuevoImporteTexto =
-            prompt(
-                "Importe del ingreso:",
-                ingreso.importe
-            );
-
-
-        if (nuevoImporteTexto === null) {
-            return;
-        }
-
-
-        const nuevoImporte =
-            Number(nuevoImporteTexto);
-
-
-        if (!nuevaDescripcion.trim() || !nuevoImporte || nuevoImporte <= 0) {
-
-            alert("Los datos ingresados no son válidos.");
-
-            return;
-        }
-
-
-        ingreso.descripcion =
-            nuevaDescripcion.trim();
-
-        ingreso.importe =
-            nuevoImporte;
-
-
-        Storage.guardarIngresos(ingresos);
-
-
-        mostrarIngresos();
-        mostrarHistorial();
-        actualizarResumen();
-
-
-        alert("Ingreso modificado correctamente.");
-
-    }
+    window.editarIngreso = function(id) {
+        const ingreso = ingresos.find(function (item) { return item.id === id; });
+        if (!ingreso) return;
+        window.abrirModalEdicion("ingreso", id, ingreso.descripcion, ingreso.importe);
+    };
 
 
     // ==========================================
     // ELIMINAR INGRESO
     // ==========================================
 
-    function eliminarIngreso(id) {
+    window.eliminarIngreso = function(id) {
 
-        const confirmar =
-            confirm("¿Querés eliminar este ingreso?");
+        const confirmar = confirm("¿Querés eliminar este ingreso?");
+        if (!confirmar) return;
 
-        if (!confirmar) {
-            return;
-        }
-
-
-        ingresos =
-            ingresos.filter(function (ingreso) {
-
-                return ingreso.id !== id;
-
-            });
-
+        ingresos = ingresos.filter(function (ingreso) {
+            return ingreso.id !== id;
+        });
 
         Storage.guardarIngresos(ingresos);
 
-
-        mostrarIngresos();
-        mostrarHistorial();
-        actualizarResumen();
-
-    }
+        window.mostrarIngresos();
+        window.mostrarHistorial();
+        window.actualizarResumen();
+    };
 
 
-    // ==========================================
+       // ==========================================
     // GASTOS
     // ==========================================
 
@@ -362,56 +227,36 @@ document.addEventListener("DOMContentLoaded", function () {
 
         saveExpense.addEventListener("click", function () {
 
-            const fecha =
-                document.getElementById("expenseDate").value;
-
-            const descripcion =
-                document.getElementById("expenseDescription").value.trim();
-
-            const categoria =
-                document.getElementById("expenseCategory").value;
-
-            const importe =
-                Number(document.getElementById("expenseAmount").value);
-
+            const fecha = document.getElementById("expenseDate").value;
+            const descripcion = document.getElementById("expenseDescription").value.trim();
+            const categoria = document.getElementById("expenseCategory").value;
+            const importe = Number(document.getElementById("expenseAmount").value);
 
             if (!fecha || !descripcion || !importe || importe <= 0) {
-
-                alert("Por favor completá la fecha, descripción e importe.");
-
+                Utils.mostrarToast("Por favor completá la fecha, descripción e importe.");
                 return;
             }
 
-
             const nuevoGasto = {
-
                 id: Date.now(),
                 fecha: fecha,
                 descripcion: descripcion,
                 categoria: categoria,
                 importe: importe
-
             };
 
-
             gastos.push(nuevoGasto);
-
             Storage.guardarGastos(gastos);
 
-
-            mostrarGastos();
-            mostrarHistorial();
-            actualizarResumen();
-
+            window.mostrarGastos();
+            window.mostrarHistorial();
+            window.actualizarResumen();
 
             document.getElementById("expenseDescription").value = "";
             document.getElementById("expenseAmount").value = "";
 
-
-            alert("Gasto guardado correctamente.");
-
+            Utils.mostrarToast("Gasto guardado correctamente.");
         });
-
     }
 
 
@@ -419,18 +264,13 @@ document.addEventListener("DOMContentLoaded", function () {
     // MOSTRAR GASTOS
     // ==========================================
 
-    function mostrarGastos() {
+    window.mostrarGastos = function() {
 
-        const expenseList =
-            document.getElementById("expenseList");
+        const expenseList = document.getElementById("expenseList");
 
-        if (!expenseList) {
-            return;
-        }
-
+        if (!expenseList) return;
 
         if (gastos.length === 0) {
-
             expenseList.innerHTML = `
                 <div class="empty-state">
                     <div>💸</div>
@@ -438,220 +278,104 @@ document.addEventListener("DOMContentLoaded", function () {
                     <p>Cuando registres un gasto aparecerá aquí.</p>
                 </div>
             `;
-
             return;
         }
 
-
         expenseList.innerHTML = "";
-
 
         gastos.forEach(function (gasto) {
 
-            const item =
-                document.createElement("div");
-
+            const item = document.createElement("div");
             item.className = "movement-item";
 
-
             item.innerHTML = `
-
                 <div class="movement-info">
-
                     <strong>${gasto.descripcion}</strong>
-
                     <small>
                         ${gasto.categoria}
                         ·
                         ${Utils.formatearFecha(gasto.fecha)}
                     </small>
-
                 </div>
 
                 <div class="movement-amount">
                     - ${Utils.formatearDinero(gasto.importe)}
                 </div>
 
-                <button
-                    class="edit-button"
-                    data-id="${gasto.id}"
-                    title="Editar gasto">
+                <button class="edit-button" data-id="${gasto.id}" title="Editar gasto">
                     ✏️
                 </button>
 
-                <button
-                    class="delete-button"
-                    data-id="${gasto.id}"
-                    title="Eliminar gasto">
+                <button class="delete-button" data-id="${gasto.id}" title="Eliminar gasto">
                     🗑️
                 </button>
-
             `;
 
-
             expenseList.appendChild(item);
-
         });
-
 
         // Botones editar
-
-        const editButtons =
-            expenseList.querySelectorAll(".edit-button");
-
+        const editButtons = expenseList.querySelectorAll(".edit-button");
         editButtons.forEach(function (button) {
-
             button.addEventListener("click", function () {
-
-                const id =
-                    Number(button.dataset.id);
-
-                editarGasto(id);
-
+                const id = Number(button.dataset.id);
+                window.editarGasto(id);
             });
-
         });
-
 
         // Botones eliminar
-
-        const deleteButtons =
-            expenseList.querySelectorAll(".delete-button");
-
+        const deleteButtons = expenseList.querySelectorAll(".delete-button");
         deleteButtons.forEach(function (button) {
-
             button.addEventListener("click", function () {
-
-                const id =
-                    Number(button.dataset.id);
-
-                eliminarGasto(id);
-
+                const id = Number(button.dataset.id);
+                window.eliminarGasto(id);
             });
-
         });
-
-    }
+    }; // <-- Punto y coma importante acá
 
 
     // ==========================================
     // EDITAR GASTO
     // ==========================================
 
-    function editarGasto(id) {
-
-        const gasto =
-            gastos.find(function (item) {
-
-                return item.id === id;
-
-            });
-
-
-        if (!gasto) {
-            return;
-        }
-
-
-        const nuevaDescripcion =
-            prompt(
-                "Descripción del gasto:",
-                gasto.descripcion
-            );
-
-
-        if (nuevaDescripcion === null) {
-            return;
-        }
-
-
-        const nuevoImporteTexto =
-            prompt(
-                "Importe del gasto:",
-                gasto.importe
-            );
-
-
-        if (nuevoImporteTexto === null) {
-            return;
-        }
-
-
-        const nuevoImporte =
-            Number(nuevoImporteTexto);
-
-
-        if (!nuevaDescripcion.trim() || !nuevoImporte || nuevoImporte <= 0) {
-
-            alert("Los datos ingresados no son válidos.");
-
-            return;
-        }
-
-
-        gasto.descripcion =
-            nuevaDescripcion.trim();
-
-        gasto.importe =
-            nuevoImporte;
-
-
-        Storage.guardarGastos(gastos);
-
-
-        mostrarGastos();
-        mostrarHistorial();
-        actualizarResumen();
-
-
-        alert("Gasto modificado correctamente.");
-
-    }
+    window.editarGasto = function(id) {
+        const gasto = gastos.find(function (item) { return item.id === id; });
+        if (!gasto) return;
+        window.abrirModalEdicion("gasto", id, gasto.descripcion, gasto.importe);
+    };
 
 
     // ==========================================
     // ELIMINAR GASTO
     // ==========================================
 
-    function eliminarGasto(id) {
+    window.eliminarGasto = function(id) {
 
-        const confirmar =
-            confirm("¿Querés eliminar este gasto?");
+        const confirmar = confirm("¿Querés eliminar este gasto?");
+        if (!confirmar) return;
 
-        if (!confirmar) {
-            return;
-        }
-
-
-        gastos =
-            gastos.filter(function (gasto) {
-
-                return gasto.id !== id;
-
-            });
-
+        gastos = gastos.filter(function (gasto) {
+            return gasto.id !== id;
+        });
 
         Storage.guardarGastos(gastos);
 
+        window.mostrarGastos();
+        window.mostrarHistorial();
+        window.actualizarResumen();
+    };  
+    // ==========================================
+    // HISTORIAL
+    // ==========================================
 
-        mostrarGastos();
-        mostrarHistorial();
-        actualizarResumen();
+    window.mostrarHistorial = function() {
 
-    }
- // ==========================================
-// HISTORIAL
-// ==========================================
+        const historyList = document.getElementById("historyList");
 
-function mostrarHistorial() {
-
-    const historyList =
-        document.getElementById("historyList");
-
-    if (!historyList) {
-        return;
-    }
-
+        if (!historyList) {
+            return;
+    };    
+        
 
     // ==========================================
     // ==========================================
@@ -901,7 +625,7 @@ historyFilters.forEach(function (boton) {
     // ACTUALIZAR RESUMEN
     // ==========================================
 
-    function actualizarResumen() {
+    window.actualizarResumen = function() {
 
         let totalIngresos = 0;
         let totalGastos = 0;
