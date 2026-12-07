@@ -1,0 +1,17 @@
+{
+  "name": "Mis Finanzas - Control Personal",
+  "short_name": "Mis Finanzas",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2563eb",
+  "description": "Sistema para controlar ingresos y gastos mensuales.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
