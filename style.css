@@ -1316,3 +1316,11 @@ body {
         justify-content: center;
     }
 }
+.btn-danger {
+    background-color: var(--red, #dc2626);
+    color: white;
+}
+.btn-danger:hover {
+    background-color: #b91c1c;
+    opacity: 1;
+}

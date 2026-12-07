@@ -196,24 +196,12 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
 
-    // ==========================================
+       // ==========================================
     // ELIMINAR INGRESO
     // ==========================================
 
     window.eliminarIngreso = function(id) {
-
-        const confirmar = confirm("¿Querés eliminar este ingreso?");
-        if (!confirmar) return;
-
-        ingresos = ingresos.filter(function (ingreso) {
-            return ingreso.id !== id;
-        });
-
-        Storage.guardarIngresos(ingresos);
-
-        window.mostrarIngresos();
-        window.mostrarHistorial();
-        window.actualizarResumen();
+        window.abrirModalEliminar("ingreso", id);
     };
 
 
@@ -345,24 +333,12 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
 
-    // ==========================================
+        // ==========================================
     // ELIMINAR GASTO
     // ==========================================
 
     window.eliminarGasto = function(id) {
-
-        const confirmar = confirm("¿Querés eliminar este gasto?");
-        if (!confirmar) return;
-
-        gastos = gastos.filter(function (gasto) {
-            return gasto.id !== id;
-        });
-
-        Storage.guardarGastos(gastos);
-
-        window.mostrarGastos();
-        window.mostrarHistorial();
-        window.actualizarResumen();
+        window.abrirModalEliminar("gasto", id);
     };  
     // ==========================================
     // HISTORIAL
