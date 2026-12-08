@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mis-finanzas-v2';
+const CACHE_NAME = 'mis-finanzas-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
