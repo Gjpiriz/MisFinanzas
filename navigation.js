@@ -99,21 +99,16 @@ document.addEventListener("DOMContentLoaded", function () {
             window.mostrarSeccion("gastos");
         });
     }
-
     // Botón para cerrar la app (PWA)
     const closeAppBtn = document.getElementById("closeAppBtn");
     if (closeAppBtn) {
         closeAppBtn.addEventListener("click", function() {
-            // 1. Mostramos el aviso
+            
+            // Mostramos el cartel verde avisando cómo salir
             if (window.mostrarToast) {
                 window.mostrarToast("Para salir, presioná el botón Inicio del celular.");
             }
-
-            // 2. Intentamos cerrar después de un ratito
-            setTimeout(function() {
-                window.close();
-            }, 500);
-        });
-    }
-
-}); // <-- Cierre del DOMContentLoaded
+            
+        }); // <-- Este cierra el addEventListener
+    } // <-- Este cierra el if (closeAppBtn). ACÁ NO VA EL )
+    });
