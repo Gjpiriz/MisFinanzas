@@ -92,11 +92,28 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Botón "Agregar movimiento"
+        // Botón "Agregar movimiento"
     const addMovement = document.getElementById("addMovement");
     if (addMovement) {
         addMovement.addEventListener("click", function () {
             window.mostrarSeccion("gastos");
         });
     }
-});
+
+    // Botón para cerrar la app (PWA)
+    const closeAppBtn = document.getElementById("closeAppBtn");
+    if (closeAppBtn) {
+        closeAppBtn.addEventListener("click", function() {
+            // Intentamos cerrar la ventana (funciona en PWA de Android)
+            window.close();
+            
+            // Si el navegador lo bloquea (como en PC o iOS), mostramos un aviso
+            setTimeout(() => {
+                if (window.mostrarToast) {
+                    window.mostrarToast("Para salir, usá el botón de Inicio del celular.");
+                }
+            }, 100);
+        });
+    }
+
+}); // <-- Este cierre se mantiene al final de todo
