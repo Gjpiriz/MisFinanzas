@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     };
 
-    // Evento Volver (El que te daba error)
+    // Evento Volver
     if (backButton) {
         backButton.addEventListener("click", function() {
             if (historialNavegacion.length > 0) {
@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-        // Botón "Agregar movimiento"
+    // Botón "Agregar movimiento"
     const addMovement = document.getElementById("addMovement");
     if (addMovement) {
         addMovement.addEventListener("click", function () {
@@ -104,16 +104,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const closeAppBtn = document.getElementById("closeAppBtn");
     if (closeAppBtn) {
         closeAppBtn.addEventListener("click", function() {
-            // Intentamos cerrar la ventana (funciona en PWA de Android)
-            window.close();
-            
-            // Si el navegador lo bloquea (como en PC o iOS), mostramos un aviso
-            setTimeout(() => {
-                if (window.mostrarToast) {
-                    window.mostrarToast("Para salir, usá el botón de Inicio del celular.");
-                }
-            }, 100);
+            // 1. Mostramos el aviso
+            if (window.mostrarToast) {
+                window.mostrarToast("Para salir, presioná el botón Inicio del celular.");
+            }
+
+            // 2. Intentamos cerrar después de un ratito
+            setTimeout(function() {
+                window.close();
+            }, 500);
         });
     }
 
-}); // <-- Este cierre se mantiene al final de todo
+}); // <-- Cierre del DOMContentLoaded
